@@ -13,30 +13,42 @@ export const patternsData: Pattern[] = [
     category: "Creational",
     explanation:
       "Imagine a furniture shop. You want to buy a matching set of a chair and a sofa. You can choose between a 'Modern' style or a 'Victorian' style. The Abstract Factory ensures that if you choose 'Modern', you get both a Modern Chair and a Modern Sofa, preventing you from mixing styles accidentally.",
-    briefCode: `// Abstract Factory Interface
-interface FurnitureFactory {
-  createChair(): Chair;
-  createSofa(): Sofa;
+    briefCode: `// Abstract Factory (Simulated with base class)
+class FurnitureFactory {
+  createChair() { throw new Error("Method 'createChair()' must be implemented."); }
+  createSofa() { throw new Error("Method 'createSofa()' must be implemented."); }
 }
 
 // Concrete Factories
-class ModernFactory implements FurnitureFactory {
+class ModernFactory extends FurnitureFactory {
   createChair() { return new ModernChair(); }
   createSofa() { return new ModernSofa(); }
 }
 
-class VictorianFactory implements FurnitureFactory {
+class VictorianFactory extends FurnitureFactory {
   createChair() { return new VictorianChair(); }
   createSofa() { return new VictorianSofa(); }
 }
 
+// Products
+class ModernChair { sitOn() { return 'Sitting on a modern chair'; } }
+class ModernSofa { lieOn() { return 'Lying on a modern sofa'; } }
+class VictorianChair { sitOn() { return 'Sitting on a victorian chair'; } }
+class VictorianSofa { lieOn() { return 'Lying on a victorian sofa'; } }
+
 // Client Code
-function furnishHome(factory: FurnitureFactory) {
+function furnishHome(factory) {
   const chair = factory.createChair();
   const sofa = factory.createSofa();
   console.log(chair.sitOn());
   console.log(sofa.lieOn());
-}`,
+}
+
+console.log("Modern Furniture:");
+furnishHome(new ModernFactory());
+
+console.log("Victorian Furniture:");
+furnishHome(new VictorianFactory());`,
     simplestCode: `const createModern = () => ({ chair: 'Modern Chair', sofa: 'Modern Sofa' });
 const createVictorian = () => ({ chair: 'Victorian Chair', sofa: 'Victorian Sofa' });
 console.log(createModern());`,
