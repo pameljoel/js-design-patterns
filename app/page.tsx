@@ -79,30 +79,39 @@ export default function Home() {
           >
             Patterns
           </button>
-          <nav>
-            <ul className="space-y-2 text-zinc-600">
-              {patternsData.map((pattern) => {
-                const url =
-                  "/patterns/" +
-                  pattern.name.toLowerCase().replace(/\s+/g, "-");
-                return (
-                  <li key={pattern.name}>
-                    <Link
-                      href={url}
-                      className={
-                        "w-full block text-left px-2 py-1 rounded hover:bg-zinc-200" +
-                        (typeof window !== "undefined" &&
-                        window.location.pathname === url
-                          ? " bg-zinc-300 font-bold"
-                          : "")
-                      }
-                    >
-                      {pattern.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <nav className="overflow-y-auto max-h-[calc(100vh-200px)]">
+            {["Creational", "Structural", "Behavioral"].map((category) => (
+              <div key={category} className="mb-2">
+                <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1 px-2">
+                  {category}
+                </h3>
+                <ul className="space-y-0.5">
+                  {patternsData
+                    .filter((p) => p.category === category)
+                    .map((pattern) => {
+                      const url =
+                        "/patterns/" +
+                        pattern.name.toLowerCase().replace(/\s+/g, "-");
+                      return (
+                        <li key={pattern.name}>
+                          <Link
+                            href={url}
+                            className={
+                              "block px-2 py-0.5 rounded text-xs transition-colors " +
+                              (typeof window !== "undefined" &&
+                                window.location.pathname === url
+                                ? "bg-zinc-200 text-zinc-900 font-medium"
+                                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900")
+                            }
+                          >
+                            {pattern.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            ))}
           </nav>
         </aside>
         {/* Main Content Area */}

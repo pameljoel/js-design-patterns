@@ -182,4 +182,12 @@ export const patternsData: Pattern[] = [
     briefCode: `class Visitor { visit(element) { element.accept(this); } }\n\nclass Element { accept(visitor) { visitor.visit(this); } }\nconst v = new Visitor();\nconst e = new Element();\nv.visit(e);`,
     simplestCode: `const visit = x => x;\nconsole.log(visit('hi'));`,
   },
+  {
+    name: "Interpreter",
+    category: "Behavioral",
+    explanation:
+      "Given a language, defines a representation for its grammar along with an interpreter that uses the representation to interpret sentences in the language.",
+    briefCode: `class Context { constructor(input) { this.input = input; this.output = 0; } }\n\nclass Expression { interpret(context) {} }\n\nclass Add extends Expression {\n  interpret(context) { context.output++; }\n}\n\nclass Subtract extends Expression {\n  interpret(context) { context.output--; }\n}\n\nconst context = new Context();\nconst tree = [new Add(), new Subtract(), new Add()];\ntree.forEach(exp => exp.interpret(context));\nconsole.log(context.output); // 1`,
+    simplestCode: `const interpret = (str) => eval(str);\nconsole.log(interpret("1 + 1"));`,
+  },
 ];
