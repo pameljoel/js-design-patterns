@@ -53,20 +53,22 @@ export default function PatternDetail({ pattern }: { pattern: Pattern }) {
   return (
     <div>
       <h2 className="text-2xl font-bold text-zinc-700 mb-4">{pattern.name}</h2>
-      <p className="text-zinc-600 leading-relaxed mb-6">
-        {pattern.explanation}
-      </p>
+      <div className="min-[1200px]:flex min-[1200px]:gap-8 min-[1200px]:items-start mb-8">
+        <p className="text-zinc-600 leading-relaxed mb-6 min-[1200px]:mb-0 min-[1200px]:flex-1">
+          {pattern.explanation}
+        </p>
 
-      {pattern.mermaid && (
-        <div className="mb-8 p-4 bg-white rounded-lg border border-zinc-200 shadow-sm overflow-x-auto">
-          <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-wider mb-4">
-            Visual Representation
-          </h3>
-          <div ref={mermaidRef} className="mermaid flex justify-center">
-            {pattern.mermaid}
+        {pattern.mermaid && (
+          <div className="mb-8 min-[1200px]:mb-0 p-4 bg-white rounded-lg border border-zinc-200 shadow-sm overflow-x-auto min-[1200px]:flex-1">
+            <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-wider mb-4">
+              Visual Representation
+            </h3>
+            <div ref={mermaidRef} className="mermaid flex justify-center">
+              {pattern.mermaid}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="mb-6">
         <details open>
